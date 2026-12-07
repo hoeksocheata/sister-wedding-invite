@@ -27,8 +27,12 @@ module.exports = async (req, res) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ chat_id: chat, text, parse_mode: 'HTML' })
     });
-    return res.status(r.ok ? 200 : 502).json({ ok: r.ok });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      return res.status(502).json({ ok: false, detail: data.description || 'telegram_error' });
+    }
+    return res.status(200).json({ ok: true });
   } catch (e) {
-    return res.status(502).json({ ok: false });
+    return res.status(502).json({ ok: false, detail: 'network_error' });
   }
 };
