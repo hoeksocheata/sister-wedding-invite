@@ -245,9 +245,9 @@ input,select,textarea{width:100%;font:inherit;padding:8px 12px;border:1px solid 
 <div class="tg"><button class="on" data-v="ចូលរួម">ចូលរួម</button><button data-v="មិនអាចចូលរួម">មិនអាចចូលរួម</button></div>
 <label for="gc">ចំនួនភ្ញៀវ</label><select id="gc"><option>១ នាក់</option><option>២ នាក់</option><option>៣ នាក់</option><option>៤ នាក់</option><option>៥ នាក់</option></select>
 <label for="gm">សារជូនពរ</label><textarea id="gm" rows="3" placeholder="សូមជូនពរឱ្យអ្នកទាំងពីរ..."></textarea>
-<div style="text-align:center"><button class="btn" id="sub">ផ្ញើសារជូនពរ</button></div></div>
-<div class="wall" id="gb"></div>
-<p style="font-size:.72rem;opacity:.6;margin-top:8px">* សារត្រូវបានរក្សាទុកក្នុងឧបករណ៍នេះប៉ុណ្ណោះ</p>
+<div style="text-align:center"><button class="btn" id="sub">ផ្ញើសារជូនពរ</button></div>
+<p id="subStatus" style="text-align:center;font-size:.85rem;margin-top:10px;display:none;"></p>
+</div>
 </section>
 
 <section class="dk">
@@ -355,14 +355,15 @@ lb.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches
 
 /* RSVP */
 $$('.tg button').forEach(b=>b.onclick=()=>{$$('.tg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');att=b.dataset.v});
-$('#sub').onclick=async()=>{const n=$('#gn').value.trim();if(!n)return toast('សូមបញ្ចូលឈ្មោះ');
+$('#sub').onclick=async()=>{const n=$('#gn').value.replace(/\u200B/g,'').trim();if(!n)return toast('សូមបញ្ចូលឈ្មោះ');
  const c=$('#gc').value,m=$('#gm').value.trim()||'សូមជូនពរឱ្យមានសុភមង្គល!',b=$('#sub');
  if(b.disabled)return;b.disabled=true;
- GB.unshift({n,a:att,c,m});ls.s('w_g',GB);$('#gn').value=$('#gm').value='';$('#gn').dataset.auto='0';render();
- let ok=false;
- try{const r=await fetch('/api/telegram',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,attend:att,count:c,msg:m,guest:GUEST})});ok=r.ok}catch(e){}
+ let ok=false,errMsg='';
+ try{const r=await fetch('/api/telegram',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,attend:att,count:c,msg:m,guest:GUEST})});const d=await r.json().catch(()=>({}));ok=r.ok&&d.ok;if(!ok)errMsg=d.detail||r.status}catch(e){errMsg='network'}
  b.disabled=false;
- toast(ok?'បានផ្ញើជូនគូស្វាមីភរិយាហើយ 💐':'សូមអរគុណចំពោះសារជូនពរ 💐')};
+ if(ok){$('#gn').value=$('#gm').value='';$('#gn').dataset.auto='0';toast('បានផ្ញើជូនគូស្វាមីភរិយាហើយ 💐')}
+ else{toast('ផ្ញើទៅ Telegram មិនបានសម្រេច ('+errMsg+')')}
+};
 $('#cpy').onclick=async()=>{try{await navigator.clipboard.writeText(S.addr)}catch(e){const t=document.createElement('textarea');t.value=S.addr;document.body.append(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}toast('បានចម្លងអាសយដ្ឋាន')};
 
 /* ភ្លេង */
