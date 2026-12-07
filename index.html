@@ -304,7 +304,7 @@ function render(){
   if(ASSET.main){const p=$('#ph1');p.style.backgroundImage=`url("${ASSET.main}")`;p.innerHTML=''}
   /* gallery: always visible; real photos where loaded, lotus frames otherwise */
   let k=0;
-  $('#gal').innerHTML=ASSET.gallery.map((u,i)=>{
+  $('#gal').innerHTML=ASSETS.gallery.map((u,i)=>{
     if(ASSET.g[i]){const n=k++;return`<button class="gi" data-i="${n}" style="background-image:url('${u}')" aria-label="${esc(caption(n))}"></button>`}
     return`<div class="gi ph" aria-hidden="true">${LOTUS}<span>រូបភាព ${kh(i+1)}</span></div>`}).join('');
   if(ASSET.qr){const q=$('#qr');q.style.backgroundImage=`url("${ASSET.qr}")`;q.innerHTML=''}
