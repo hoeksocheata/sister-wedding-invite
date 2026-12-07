@@ -9,12 +9,12 @@
 <meta property="og:locale" content="km_KH">
 <meta property="og:title" content="សំបុត្រអញ្ជើញពិធីមង្គលការ | ២៤ មករា ២០២៧">
 <meta property="og:description" content="សូមអញ្ជើញលោកអ្នកចូលរួមកម្មវិធីពិសាអាហារពេលរសៀល ថ្ងៃទី២៤ ខែមករា ឆ្នាំ២០២៧។">
-<meta property="og:image" content="https://YOUR-DOMAIN.vercel.app/assets/couple.png">
-<meta property="og:url" content="https://YOUR-DOMAIN.vercel.app/">
+<meta property="og:image" content="https://vichea-sreyleav-wedding.vercel.app/assets/couple.png">
+<meta property="og:url" content="https://vichea-sreyleav-wedding.vercel.app.app/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="សំបុត្រអញ្ជើញពិធីមង្គលការ | ២៤ មករា ២០២៧">
 <meta name="twitter:description" content="សូមអញ្ជើញចូលរួមកម្មវិធីពិសាអាហារពេលរសៀល ថ្ងៃទី២៤ ខែមករា ឆ្នាំ២០២៧។">
-<meta name="twitter:image" content="https://YOUR-DOMAIN.vercel.app/assets/couple.png">
+<meta name="twitter:image" content="https://vichea-sreyleav-wedding.vercel.app/assets/couple.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💍%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Moul&family=Battambang:wght@400;700&family=Noto+Serif+Khmer:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
@@ -319,8 +319,8 @@ function tick(){const t=Date.parse(S.iso),d=t-Date.now();
 setInterval(()=>{if(!document.hidden)tick()},1000);
 
 /* ឈ្មោះភ្ញៀវ: ពីតំណ ?name=... ឬវាយដោយខ្លួនឯង (ក្នុងក្រដាស និងលើក្របមុខ) */
-const gq=new URLSearchParams(location.search).get('name');
-let GUEST=(gq||ls.g('w_guest')||'').trim();
+const gq = (new URLSearchParams(location.search).get('name') || '').replace(/\u200B/g, '').trim();
+let GUEST = (gq || ls.g('w_guest') || '').replace(/\u200B/g, '').trim();
 function setGuest(v,fromInput){GUEST=v.trim();
  $('#guest').textContent=GUEST||'ភ្ញៀវកិត្តិយស';
  $('#gHint').style.display=(gq||GUEST)?'none':'';
