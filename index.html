@@ -296,7 +296,9 @@ const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('s');setTime
 const photos=()=>ASSET.g.filter(Boolean);
 const caption=i=>(S.caps.split('\n')[i]||'').trim()||`រូបភាពអនុស្សាវរីយ៍ ទី${kh(i+1)}`;
 
-function render(){
+function render() {
+  const gb = document.getElementById('gb');
+  if (!gb) return;
  $$('[data-k]').forEach(e=>e.textContent=S[e.dataset.k]);
  $('#mapA').href=S.map;
  $('#calA').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('ពិធីមង្គលការ '+S.groom+' & '+S.bride)+'&dates=20270124T090000Z/20270124T110000Z&details='+encodeURIComponent('ពិសាអាហារពេលរសៀល · '+S.addr);
