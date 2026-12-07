@@ -296,22 +296,19 @@ const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('s');setTime
 const photos=()=>ASSET.g.filter(Boolean);
 const caption=i=>(S.caps.split('\n')[i]||'').trim()||`រូបភាពអនុស្សាវរីយ៍ ទី${kh(i+1)}`;
 
-function render() {
-  const gb = document.getElementById('gb');
-  if (!gb) return;
- $$('[data-k]').forEach(e=>e.textContent=S[e.dataset.k]);
- $('#mapA').href=S.map;
- $('#calA').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('ពិធីមង្គលការ '+S.groom+' & '+S.bride)+'&dates=20270124T090000Z/20270124T110000Z&details='+encodeURIComponent('ពិសាអាហារពេលរសៀល · '+S.addr);
- $('#tl').innerHTML=S.sched.split('\n').filter(x=>x.trim()).map(l=>{let h=l[0]=='*';if(h)l=l.slice(1);const[t,...r]=l.split('|');return`<div class="${h?'hl':''}"><b class="serif" style="font-size:1.1rem">${esc(t)}</b> ${h?'★ ':''}${esc(r.join('|'))}</div>`}).join('');
- if(ASSET.main){const p=$('#ph1');p.style.backgroundImage=`url("${ASSET.main}")`;p.innerHTML=''}
- /* gallery: always visible; real photos where loaded, lotus frames otherwise */
- let k=0;
- $('#gal').innerHTML=ASSETS.gallery.map((u,i)=>{
-  if(ASSET.g[i]){const n=k++;return`<button class="gi" data-i="${n}" style="background-image:url('${u}')" aria-label="${esc(caption(n))}"></button>`}
-  return`<div class="gi ph" aria-hidden="true">${LOTUS}<span>រូបភាព ${kh(i+1)}</span></div>`}).join('');
- if(ASSET.qr){const q=$('#qr');q.style.backgroundImage=`url("${ASSET.qr}")`;q.innerHTML=''}
- $('#gb').innerHTML=GB.map(x=>`<div><b>${esc(x.n)}</b> · ${esc(x.a)} (${esc(x.c)})<br>${esc(x.m)}</div>`).join('');
- tick();
+function render(){
+  $$('[data-k]').forEach(e=>e.textContent=S[e.dataset.k]);
+  $('#mapA').href=S.map;
+  $('#calA').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('ពិធីមង្គលការ '+S.groom+' & '+S.bride)+'&dates=20270124T090000Z/20270124T110000Z&details='+encodeURIComponent('ពិសាអាហារពេលរសៀល · '+S.addr);
+  $('#tl').innerHTML=S.sched.split('\n').filter(x=>x.trim()).map(l=>{let h=l[0]=='*';if(h)l=l.slice(1);const[t,...r]=l.split('|');return`<div class="${h?'hl':''}"><b class="serif" style="font-size:1.1rem">${esc(t)}</b> ${h?'★ ':''}${esc(r.join('|'))}</div>`}).join('');
+  if(ASSET.main){const p=$('#ph1');p.style.backgroundImage=`url("${ASSET.main}")`;p.innerHTML=''}
+  /* gallery: always visible; real photos where loaded, lotus frames otherwise */
+  let k=0;
+  $('#gal').innerHTML=ASSET.gallery.map((u,i)=>{
+    if(ASSET.g[i]){const n=k++;return`<button class="gi" data-i="${n}" style="background-image:url('${u}')" aria-label="${esc(caption(n))}"></button>`}
+    return`<div class="gi ph" aria-hidden="true">${LOTUS}<span>រូបភាព ${kh(i+1)}</span></div>`}).join('');
+  if(ASSET.qr){const q=$('#qr');q.style.backgroundImage=`url("${ASSET.qr}")`;q.innerHTML=''}
+  tick();
 }
 function tick(){const t=Date.parse(S.iso),d=t-Date.now();
  if(isNaN(t)){$('#cd').style.display='none';return}
